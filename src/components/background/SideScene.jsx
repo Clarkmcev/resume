@@ -1,14 +1,16 @@
 import React from "react";
 import {
+  GiAirBalloon,
   GiHangingSpider,
   GiLantern,
   GiPalmTree,
   GiRose,
+  GiSattelite,
   GiSpiderWeb,
   GiStreetLight,
   GiSunflower,
 } from "react-icons/gi";
-import { Drift } from "./parts";
+import { Drift, Stars } from "./parts";
 import Smoke from "./Smoke";
 import { range, seeded } from "./random";
 
@@ -62,6 +64,29 @@ function Lamp() {
           style={{ top, left, width: size, height: size * 0.6, opacity: 0.12, "--drift": `${drift}px`, "--dur": `${dur}s`, "--delay": "0s" }}
         />
       ))}
+    </div>
+  );
+}
+
+// Dark: a satellite floating among the stars
+function Satellite() {
+  return (
+    <div className="text-third">
+      <Stars seed={101} count={28} />
+      <span className="side-floating bat-bob" style={{ "--bob-dur": "7s" }}>
+        <GiSattelite size={76} />
+      </span>
+    </div>
+  );
+}
+
+// Light: a hot-air balloon hovering in the breeze
+function Balloon() {
+  return (
+    <div className="text-third">
+      <span className="side-floating bat-bob" style={{ "--bob-dur": "6s" }}>
+        <GiAirBalloon size={96} />
+      </span>
     </div>
   );
 }
@@ -250,6 +275,8 @@ function Lantern() {
 const sideScenes = {
   dark: Kelp,
   light: Lamp,
+  black: Satellite,
+  white: Balloon,
   nord: Icicles,
   dracula: Spider,
   gruvbox: Pipe,

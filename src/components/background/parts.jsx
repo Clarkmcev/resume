@@ -60,3 +60,25 @@ export function Drift({
     );
   });
 }
+
+// Twinkling stars scattered over the area
+export function Stars({ seed, count }) {
+  const rand = seeded(seed);
+  return Array.from({ length: count }, (_, i) => {
+    const px = range(rand, [1.5, 3]);
+    return (
+      <span
+        key={i}
+        className="star"
+        style={{
+          left: `${range(rand, [0, 100])}%`,
+          top: `${range(rand, [3, 97])}%`,
+          width: px,
+          height: px,
+          "--dur": `${range(rand, [2, 5])}s`,
+          "--delay": `${-rand() * 5}s`,
+        }}
+      />
+    );
+  });
+}

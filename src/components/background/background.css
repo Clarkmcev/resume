@@ -221,6 +221,82 @@
   }
 }
 
+/* Dark: planet and shooting star */
+.planet {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  width: calc(var(--bg-h) * 0.7);
+  height: calc(var(--bg-h) * 0.7);
+  overflow: visible;
+  fill: currentColor;
+}
+
+/* solid, so the ring and stars don't show through the planet */
+.planet-backing {
+  fill: rgb(var(--color-first));
+}
+
+.planet-body {
+  opacity: 0.22;
+}
+
+.planet-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  opacity: 0.4;
+}
+
+/* orbits the middle of the viewBox */
+.planet-moon {
+  opacity: 0.5;
+  animation: sun-spin 80s linear infinite;
+}
+
+.shooting-star {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 110px;
+  height: 1.5px;
+  background: linear-gradient(to right, currentColor, transparent);
+  opacity: 0;
+  animation: shooting-star 11s ease-in 2s infinite;
+}
+
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    transform: rotate(-20deg);
+  }
+  2% {
+    opacity: 0.6;
+  }
+  8%,
+  100% {
+    opacity: 0;
+    transform: rotate(-20deg) translateX(-420px);
+  }
+}
+
+/* Light: clouds and paper planes (which fly on the bats' path) */
+.cloud {
+  position: absolute;
+  overflow: visible;
+  fill: currentColor;
+  animation: fog-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+.paper-plane {
+  opacity: 0.45;
+}
+
+/* the icon points right, the flight goes left */
+.paper-plane svg {
+  transform: scaleX(-1);
+}
+
 /* Gruvbox: canvas smoke (see Smoke.jsx) */
 .smoke-canvas {
   position: absolute;
@@ -687,6 +763,14 @@
   height: 22%;
 }
 
+/* Dark and Light: satellite, balloon */
+.side-floating {
+  position: absolute;
+  left: 18%;
+  top: 48%;
+  opacity: 0.35;
+}
+
 /* Solarized */
 .side-sunflower {
   position: absolute;
@@ -825,6 +909,24 @@
   --line-a: 0.5;
   background-image: radial-gradient(circle, var(--line) 1.2px, transparent 1.8px);
   background-size: 22px 22px;
+}
+
+/* Dark: a star chart, small stars between bigger ones */
+.pointer-grid-black {
+  --line-a: 0.6;
+  background-image: radial-gradient(circle, var(--line) 1.5px, transparent 2px),
+    radial-gradient(circle, var(--line) 0.8px, transparent 1.3px),
+    radial-gradient(circle, var(--line) 0.8px, transparent 1.3px);
+  background-size: 90px 90px, 50px 70px, 70px 40px;
+  background-position: 0 0, 15px 25px, 40px 10px;
+}
+
+/* Light: squared paper */
+.pointer-grid-white {
+  --line-a: 0.25;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Nord: a frost lattice of lines at 0, 60 and 120 degrees */

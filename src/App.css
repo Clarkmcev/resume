@@ -24,6 +24,24 @@
   color-scheme: light;
 }
 
+[data-theme="black"] {
+  --color-first: 18 18 18; /* #121212 */
+  --color-second: 38 38 38; /* #262626 */
+  --color-third: 150 150 150; /* #969696 */
+  --color-fourth: 212 212 212; /* #D4D4D4 */
+  --color-fifth: 255 255 255; /* #FFFFFF */
+  color-scheme: dark;
+}
+
+[data-theme="white"] {
+  --color-first: 255 255 255; /* #FFFFFF */
+  --color-second: 238 238 238; /* #EEEEEE */
+  --color-third: 100 100 100; /* #646464 */
+  --color-fourth: 64 64 64; /* #404040 */
+  --color-fifth: 10 10 10; /* #0A0A0A */
+  color-scheme: light;
+}
+
 [data-theme="nord"] {
   --color-first: 46 52 64; /* #2E3440 */
   --color-second: 59 66 82; /* #3B4252 */

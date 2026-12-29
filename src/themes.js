@@ -1,4 +1,10 @@
-import { BsCloudFog2Fill, BsSnow2, BsSunFill } from "react-icons/bs";
+import {
+  BsCloudFog2Fill,
+  BsMoonFill,
+  BsSnow2,
+  BsSun,
+  BsSunFill,
+} from "react-icons/bs";
 import {
   GiBat,
   GiCoffeeCup,
@@ -15,6 +21,9 @@ import {
 const themes = [
   { id: "dark", label: "Ocean", dark: true, Icon: GiWaveCrest },
   { id: "light", label: "Mist", dark: false, Icon: BsCloudFog2Fill },
+  // neutral greys
+  { id: "black", label: "Dark", dark: true, Icon: BsMoonFill },
+  { id: "white", label: "Light", dark: false, Icon: BsSun },
   { id: "nord", label: "Nord", dark: true, Icon: BsSnow2 },
   { id: "dracula", label: "Dracula", dark: true, Icon: GiBat, unlockAt: 600 },
   {
