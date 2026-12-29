@@ -1,6 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { fade, rise, slideRight, stagger } from "../animation/variants";
+import { rise, slideRight, stagger } from "../animation/variants";
 import experiences from "../data/experiences";
 import useAnimateOnce from "../hooks/useAnimateOnce";
 
@@ -20,7 +20,7 @@ function ExperienceArticle({ experience }) {
         {position}
         <span className="company ml-2">@{fullCompanyName ?? company}</span>
       </motion.div>
-      <motion.div variants={fade} className="date">
+      <motion.div variants={rise} className="date">
         {period}
       </motion.div>
       <motion.ul variants={stagger(0.07)} className="flex flex-col space-y-2">

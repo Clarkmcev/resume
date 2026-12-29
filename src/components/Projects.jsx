@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { stagger } from "../animation/variants";
 import projects from "../data/projects";
 import useAnimateOnce from "../hooks/useAnimateOnce";
 import ProjectCard from "./ProjectCard";
@@ -9,16 +11,16 @@ function Projects() {
   return (
     <section className="content">
       <SectionHeading number="04">My projects</SectionHeading>
-      <div className="projects">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.name}
-            project={project}
-            index={index}
-            initial={initial}
-          />
+      <motion.div
+        initial={initial}
+        animate="visible"
+        variants={stagger(0.08, 0.15)}
+        className="projects"
+      >
+        {projects.map((project) => (
+          <ProjectCard key={project.name} project={project} />
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

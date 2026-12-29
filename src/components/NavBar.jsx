@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoClose } from "react-icons/io5";
-import { fade } from "../animation/variants";
+import { easeOut, fade } from "../animation/variants";
 import { navLinks, sectionNumber } from "../data/navigation";
 import { socials } from "../data/socials";
 import ThemePicker from "./ThemePicker";
@@ -105,7 +105,7 @@ function NavBar() {
           variants={fade}
           initial="hidden"
           animate="visible"
-          transition={{ delay: 0.15 }}
+          transition={{ duration: 0.5, ease: easeOut }}
         >
           <Link to="/">MC</Link>
         </motion.div>
@@ -120,7 +120,7 @@ function NavBar() {
               key={to}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 * (i + 1) }}
+              transition={{ delay: 0.06 * (i + 1), duration: 0.5, ease: easeOut }}
               className="flex items-baseline"
               onMouseEnter={() => setHovered(i)}
               onFocus={() => setHovered(i)}
@@ -149,7 +149,7 @@ function NavBar() {
                 type: "spring",
                 stiffness: 380,
                 damping: 32,
-                opacity: { delay: 0.9, duration: 0.4 },
+                opacity: { delay: 0.5, duration: 0.4 },
               }}
             />
           )}
@@ -178,6 +178,7 @@ function NavBar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: easeOut }}
             className="sm:hidden overflow-hidden border-t border-second bg-first"
           >
             <div className="flex flex-col px-6 py-4 gap-1">

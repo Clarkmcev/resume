@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-
-// Soft deceleration shared by the content entrances
-const easeOut = [0.22, 1, 0.36, 1];
+import { easeOut } from "../animation/variants";
 
 // How long the intro holds before handing over to the page (ms)
 const DURATION = 1900;

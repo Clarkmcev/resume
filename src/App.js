@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import "./App.css";
 import NavBar from "./components/NavBar";
 import SideBar from "./components/SideBar";
@@ -38,7 +38,13 @@ function App() {
       </AnimatePresence>
       {/* mounted once the intro lifts, so the page's own entrance
           animations play as it's revealed rather than hidden behind it */}
-      {!showIntro && <Page />}
+      {!showIntro && (
+        // keeps the fades but drops the movement for people who ask for
+        // less motion
+        <MotionConfig reducedMotion="user">
+          <Page />
+        </MotionConfig>
+      )}
     </>
   );
 }

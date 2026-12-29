@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { easeOut } from "../animation/variants";
 import { socials } from "../data/socials";
 
 function SideBar() {
@@ -10,9 +11,9 @@ function SideBar() {
             key={label}
             href={href}
             aria-label={label}
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1.8 + i * 0.05 }}
+            transition={{ delay: 0.3 + i * 0.06, duration: 0.5, ease: easeOut }}
             className="group relative flex rounded-md pointer-events-auto outline-none focus-visible:ring-2 focus-visible:ring-third"
           >
             <Icon size="26px" className="link" />
@@ -31,7 +32,7 @@ function SideBar() {
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
         style={{ originY: 0 }}
-        transition={{ delay: 2.1, duration: 0.5 }}
+        transition={{ delay: 0.5, duration: 0.6, ease: easeOut }}
       />
     </div>
   );

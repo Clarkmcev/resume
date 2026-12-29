@@ -1,8 +1,3 @@
-export const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.4 } },
-};
-
 export const fade = {
   hidden: { opacity: 0 },
   visible: { opacity: 1 },
@@ -14,7 +9,7 @@ export const slideInLeft = {
 };
 
 // Soft deceleration shared by the content entrances
-const easeOut = [0.22, 1, 0.36, 1];
+export const easeOut = [0.22, 1, 0.36, 1];
 
 // Parent that reveals its children (which use the variants below) one after
 // another. Children inherit `hidden`/`visible` from it, so the parent's
