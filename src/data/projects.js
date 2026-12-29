@@ -1,5 +1,13 @@
 const projects = [
   {
+    name: "Mad Moon",
+    shortDescription: "Multiplayer Shooter",
+    longDescription:
+      "A comic-book 3D shooter on a tiny cratered moon. Team up with a friend or a bot, grab a weapon and a jetpack, and survive ever-harder waves of aliens.",
+    stack: ["Go", "JavaScript", "Three.js", "WebSocket"],
+    url: "https://mad-moon.fly.dev/",
+  },
+  {
     name: "Last Candle",
     shortDescription: "Multiplayer Game",
     longDescription:

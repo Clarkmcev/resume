@@ -27,9 +27,11 @@ function ProjectCard({ project }) {
           ))}
         </div>
         <div className="logos">
-          <a href={repo} aria-label={`${name} source code`} className="relative z-10">
-            <BsGithub className="link" />
-          </a>
+          {repo && (
+            <a href={repo} aria-label={`${name} source code`} className="relative z-10">
+              <BsGithub className="link" />
+            </a>
+          )}
           <a href={url} aria-label={`${name} live site`} className="relative z-10">
             <FaExternalLinkAlt className="link" />
           </a>
